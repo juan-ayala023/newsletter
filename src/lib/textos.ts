@@ -1,0 +1,48 @@
+// Textos fijos de la interfaz, tomados del mockup.
+export const textos = {
+  en: {
+    marca: 'The Columbus School', titulo: "What's Going On", tituloAcento: 'at TCS',
+    edicion: 'Issue No.', historias: 'stories', videos: 'videos', fechas: 'date to save',
+    enBreve: 'The Brief', paraVer: 'Watch', enElColegio: 'Around the School', comunidad: 'Our Community',
+    leerHistoria: 'Read the story', leerEditorial: 'Read the editorial',
+    opinionTitulo: 'How was this issue?', opinionTexto: 'One tap helps us make the next one better.',
+    opiniones: ['Loved it', 'It was fine', 'Not for me'], gracias: 'Thanks!',
+    archivo: 'Archive', otroIdioma: 'Versión en español', secciones: 'Sections', seguir: 'Follow TCS',
+    reproducir: 'Play video', saltar: 'Skip to content', idioma: 'Language',
+    compartir: 'Share', correo: 'Email', copiarEnlace: 'Copy link', enlaceCopiado: 'Link copied',
+    anterior: 'Previous story', siguiente: 'Next story', masDe: 'More from', verOriginal: 'View the original issue',
+    verEdicion: 'View full issue', buscar: 'Search all issues', boton: 'Search', todasSecciones: 'All sections',
+    resultado: 'result', resultados: 'results', sinResultados: 'Nothing found. Try another word or section.', sinHistorias: 'No stories in this section yet.',
+    introArchivo: "Every issue of What's Going On at TCS, in one place.", introSeccion: 'Every story from this section, across all issues.',
+    muestra: 'Sample', migas: 'Breadcrumb', noExiste: 'Page not found', volver: 'Go to the latest issue',
+  },
+  es: {
+    marca: 'The Columbus School', titulo: "What's Going On", tituloAcento: 'at TCS',
+    edicion: 'Edición No.', historias: 'historias', videos: 'videos', fechas: 'fecha para reservar',
+    enBreve: 'En breve', paraVer: 'Para ver', enElColegio: 'En el colegio', comunidad: 'Nuestra comunidad',
+    leerHistoria: 'Leer la historia', leerEditorial: 'Leer el editorial',
+    opinionTitulo: '¿Qué te pareció esta edición?', opinionTexto: 'Un clic nos ayuda a mejorar la próxima.',
+    opiniones: ['Me encantó', 'Estuvo bien', 'No es para mí'], gracias: '¡Gracias!',
+    archivo: 'Archivo', otroIdioma: 'English version', secciones: 'Secciones', seguir: 'Sigue a TCS',
+    reproducir: 'Reproducir video', saltar: 'Saltar al contenido', idioma: 'Idioma',
+    compartir: 'Compartir', correo: 'Correo', copiarEnlace: 'Copiar enlace', enlaceCopiado: 'Enlace copiado',
+    anterior: 'Historia anterior', siguiente: 'Siguiente historia', masDe: 'Más de', verOriginal: 'Ver la edición original',
+    verEdicion: 'Ver edición completa', buscar: 'Buscar en todas las ediciones', boton: 'Buscar', todasSecciones: 'Todas las secciones',
+    resultado: 'resultado', resultados: 'resultados', sinResultados: 'No encontramos nada. Prueba con otra palabra o sección.', sinHistorias: 'Aún no hay historias en esta sección.',
+    introArchivo: "Todas las ediciones de What's Going On at TCS, en un solo lugar.", introSeccion: 'Todas las historias de esta sección, en todas las ediciones.',
+    muestra: 'Muestra', migas: 'Ruta', noExiste: 'No encontramos esta página', volver: 'Ir a la última edición',
+  },
+} as const;
+
+export const nombresSeccion: Record<string, Record<'en' | 'es', string>> = {
+  'editorial': { en: 'Editorial', es: 'Editorial' },
+  'columbus-life': { en: 'Columbus Life', es: 'Columbus Life' },
+  'tcs-foundation': { en: 'TCS Foundation', es: 'Fundación TCS' },
+  'alumni': { en: 'Alumni', es: 'Exalumnos' },
+  'early-years': { en: 'Early Years', es: 'Early Years' },
+  'elementary-school': { en: 'Elementary School', es: 'Elementary School' },
+  'middle-school': { en: 'Middle School', es: 'Middle School' },
+  'high-school': { en: 'High School', es: 'High School' },
+  'asopaf': { en: 'ASOPAF', es: 'ASOPAF' },
+  'administration': { en: 'Administration', es: 'Administración' },
+};

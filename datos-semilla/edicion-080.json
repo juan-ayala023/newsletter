@@ -1,0 +1,181 @@
+{
+  "number": 80,
+  "date": "2026-10-08",
+  "demo": true,
+  "tagline": {
+    "en": "Sample issue · Archive preview",
+    "es": "Edición de muestra · Vista previa del archivo"
+  },
+  "brief": [
+    {
+      "target": "sample-story-editorial",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · Editorial”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · Editorial”."
+      }
+    },
+    {
+      "target": "sample-story-high-school",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · High School”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · High School”."
+      }
+    },
+    {
+      "target": "sample-story-early-years",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · Early Years”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · Early Years”."
+      }
+    }
+  ],
+  "stories": [
+    {
+      "n": 1,
+      "slug": "sample-story-editorial",
+      "section": "editorial",
+      "block": "lead",
+      "title": {
+        "en": "Sample story · Editorial",
+        "es": "Historia de muestra · Editorial"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Editorial story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Editorial de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Editorial (sample)",
+          "es": "Foto · Editorial (muestra)"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "slug": "sample-story-high-school",
+      "section": "high-school",
+      "block": "around",
+      "title": {
+        "en": "Sample story · High School",
+        "es": "Historia de muestra · High School"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a High School story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de High School de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · High School (sample)",
+          "es": "Foto · High School (muestra)"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "slug": "sample-story-early-years",
+      "section": "early-years",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Early Years",
+        "es": "Historia de muestra · Early Years"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Early Years story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Early Years de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Early Years (sample)",
+          "es": "Foto · Early Years (muestra)"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "slug": "sample-story-middle-school",
+      "section": "middle-school",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Middle School",
+        "es": "Historia de muestra · Middle School"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Middle School story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Middle School de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Middle School (sample)",
+          "es": "Foto · Middle School (muestra)"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "slug": "sample-story-elementary-school",
+      "section": "elementary-school",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Elementary School",
+        "es": "Historia de muestra · Elementary School"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Elementary School story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Elementary School de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Elementary School (sample)",
+          "es": "Foto · Elementary School (muestra)"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "slug": "sample-story-asopaf",
+      "section": "asopaf",
+      "block": "community",
+      "title": {
+        "en": "Sample story · ASOPAF",
+        "es": "Historia de muestra · ASOPAF"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a ASOPAF story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de ASOPAF de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · ASOPAF (sample)",
+          "es": "Foto · ASOPAF (muestra)"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "slug": "sample-story-tcs-foundation",
+      "section": "tcs-foundation",
+      "block": "community",
+      "title": {
+        "en": "Sample story · TCS Foundation",
+        "es": "Historia de muestra · Fundación TCS"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a TCS Foundation story from issue 80 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Fundación TCS de la edición 80 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · TCS Foundation (sample)",
+          "es": "Foto · Fundación TCS (muestra)"
+        }
+      }
+    }
+  ]
+}

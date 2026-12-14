@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+
+# secretos: solo se sube .env.ejemplo, con valores vacíos
+.env
+.env.*
+!.env.ejemplo
+
+# base de datos y fotos: nunca van a git
+/datos/

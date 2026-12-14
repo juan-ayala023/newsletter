@@ -1,0 +1,202 @@
+{
+  "number": 81,
+  "date": "2026-10-15",
+  "demo": true,
+  "tagline": {
+    "en": "Sample issue · Archive preview",
+    "es": "Edición de muestra · Vista previa del archivo"
+  },
+  "brief": [
+    {
+      "target": "sample-story-editorial",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · Editorial”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · Editorial”."
+      }
+    },
+    {
+      "target": "sample-story-columbus-life",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · Columbus Life”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · Columbus Life”."
+      }
+    },
+    {
+      "target": "sample-story-high-school",
+      "text": {
+        "en": "Sample brief point linking to “Sample story · High School”.",
+        "es": "Punto de muestra que enlaza a “Historia de muestra · High School”."
+      }
+    }
+  ],
+  "stories": [
+    {
+      "n": 1,
+      "slug": "sample-story-editorial",
+      "section": "editorial",
+      "block": "lead",
+      "title": {
+        "en": "Sample story · Editorial",
+        "es": "Historia de muestra · Editorial"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Editorial story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Editorial de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Editorial (sample)",
+          "es": "Foto · Editorial (muestra)"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "slug": "sample-story-columbus-life",
+      "section": "columbus-life",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Columbus Life",
+        "es": "Historia de muestra · Columbus Life"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Columbus Life story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Columbus Life de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Columbus Life (sample)",
+          "es": "Foto · Columbus Life (muestra)"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "slug": "sample-story-high-school",
+      "section": "high-school",
+      "block": "around",
+      "title": {
+        "en": "Sample story · High School",
+        "es": "Historia de muestra · High School"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a High School story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de High School de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · High School (sample)",
+          "es": "Foto · High School (muestra)"
+        }
+      }
+    },
+    {
+      "n": 4,
+      "slug": "sample-story-early-years",
+      "section": "early-years",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Early Years",
+        "es": "Historia de muestra · Early Years"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Early Years story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Early Years de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Early Years (sample)",
+          "es": "Foto · Early Years (muestra)"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "slug": "sample-story-middle-school",
+      "section": "middle-school",
+      "block": "around",
+      "title": {
+        "en": "Sample story · Middle School",
+        "es": "Historia de muestra · Middle School"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Middle School story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Middle School de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Middle School (sample)",
+          "es": "Foto · Middle School (muestra)"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "slug": "sample-story-administration",
+      "section": "administration",
+      "block": "community",
+      "title": {
+        "en": "Sample story · Administration",
+        "es": "Historia de muestra · Administración"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Administration story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Administración de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Administration (sample)",
+          "es": "Foto · Administración (muestra)"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "slug": "sample-story-alumni",
+      "section": "alumni",
+      "block": "community",
+      "title": {
+        "en": "Sample story · Alumni",
+        "es": "Historia de muestra · Exalumnos"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a Alumni story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de Exalumnos de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Alumni (sample)",
+          "es": "Foto · Exalumnos (muestra)"
+        }
+      }
+    },
+    {
+      "n": 8,
+      "slug": "sample-story-asopaf",
+      "section": "asopaf",
+      "block": "community",
+      "title": {
+        "en": "Sample story · ASOPAF",
+        "es": "Historia de muestra · ASOPAF"
+      },
+      "excerpt": {
+        "en": "Placeholder text for the archive preview. This sample shows where a ASOPAF story from issue 81 will appear once past issues are migrated.",
+        "es": "Texto de muestra para la vista previa del archivo. Este ejemplo muestra dónde aparecerá una historia de ASOPAF de la edición 81 cuando se migren las ediciones anteriores."
+      },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · ASOPAF (sample)",
+          "es": "Foto · ASOPAF (muestra)"
+        }
+      }
+    }
+  ]
+}
