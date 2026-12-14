@@ -27,3 +27,13 @@ Las vistas previas solo abren con `VISTA_PREVIA=true` (ver `.env.ejemplo`). En e
 servidor se dejan apagadas hasta que exista el panel con clave.
 
 Los datos salen de `datos-semilla/`. Las ediciones 80 y 81 son de muestra y se quitan antes de publicar.
+
+## Importación desde la plantilla
+
+`src/lib/watson/` lee las tablas de la plantilla de insumos y arma un borrador con avisos.
+Todavía no se conecta a Google ni guarda nada.
+
+```
+npm test
+npm run revisar -- "ruta/al/documento.docx"
+```

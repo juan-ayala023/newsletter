@@ -147,12 +147,13 @@ CREATE TABLE dbo.newsletter_importacion (
     creada_en     DATETIME2(0)  NOT NULL DEFAULT SYSUTCDATETIME()
 );
 
-/* Encuesta de satisfacción, sin datos personales */
+/* Encuesta de satisfacción por sección, sin datos personales. 1 = no es para mí, 2 = estuvo bien, 3 = me encantó */
 IF OBJECT_ID(N'dbo.newsletter_voto', N'U') IS NULL
 CREATE TABLE dbo.newsletter_voto (
     id          INT IDENTITY(1,1) PRIMARY KEY,
-    edicion_id  INT          NOT NULL REFERENCES dbo.newsletter_edicion(id),
-    valor       TINYINT      NOT NULL CHECK (valor BETWEEN 1 AND 5),
+    edicion_id     INT         NOT NULL REFERENCES dbo.newsletter_edicion(id),
+    seccion_clave  VARCHAR(40) NOT NULL REFERENCES dbo.newsletter_seccion(clave),
+    valor       TINYINT      NOT NULL CHECK (valor BETWEEN 1 AND 3),
     idioma      CHAR(2)      NOT NULL CHECK (idioma IN ('es', 'en')),
     creado_en   DATETIME2(0) NOT NULL DEFAULT SYSUTCDATETIME()
 );

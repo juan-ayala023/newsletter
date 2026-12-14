@@ -24,7 +24,7 @@ export function Medio({ idioma, medio, titulo, proporcion = '16/9', tono = 'clar
           <div className="vacio" role="img" aria-label={etiqueta}>
             {medio.type === 'video' && (
               <span className="play" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="#004990"><path d="M7 4.5v15l13-7.5z" /></svg>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="#101418"><path d="M7 4.5v15l13-7.5z" /></svg>
               </span>
             )}
             <span className="etiqueta" aria-hidden="true">{etiqueta}</span>

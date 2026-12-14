@@ -1,27 +1,27 @@
 :root {
   /* Marca */
-  --navy-900: #004990;   /* azul Pantone 280C */
-  --blue-700: #004990;
-  --gold: #C88A12;   /* amarillo Pantone 139C */
+  --navy-900: #0b2e5c;   /* fondos institucionales, masthead */
+  --blue-700: #0e4a8a;   /* enlaces, kickers, acentos */
+  --gold:     #F2B233;   /* acento TCS (Tigers): números, CTA, "at TCS" */
   /* Tinta */
-  --ink: #004990;   /* titulares: el manual no permite negro */
-  --ink-2: #6D6E71;   /* gris para cuerpos de texto */
-  --slate: #6D6E71;
-  --night: #004990;
-  --navy-800: rgb(255 255 255 / .12);
+  --ink:      #101418;   /* titulares */
+  --ink-2:    #2b3440;   /* cuerpo */
+  --slate:    #334559;   /* metadatos */
+  --night:    #0a0f18;   /* footer */
+  --navy-800: #1b2a40;
   /* Superficies */
   --paper:    #faf9f5;   /* fondo editorial cálido */
   --white:    #ffffff;
-  --mist: #E5EDF4;
-  --line: #D9E4EF;
-  --ph: #E5EDF4;
-  --ph-card: #D9E4EF;
-  --mist-2: #E5EDF4;
-  --wash: #F2F6F9;
+  --mist:     #c9d6e8;   /* texto sobre navy */
+  --line:     #dfe7f1;   /* filetes entre columnas */
+  --ph:       #dfe7f1;   /* placeholder de foto sobre blanco */
+  --ph-card:  #d3deeb;   /* placeholder dentro de tarjetas */
+  --mist-2:   #c9d2de;   /* texto secundario sobre fondo oscuro */
+  --wash:     #eef2f7;   /* fondo de Our Community */
 
   /* Tipografía */
-  --font-display: 'Roboto Variable', Arial, sans-serif;
-  --font-body: 'Roboto Variable', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
+  --font-body: 'Inter Variable', Helvetica, Arial, sans-serif;
 
   --fs-hero: clamp(2.5rem, 6vw, 5.5rem);  /* What's Going On at TCS, peso 800 */
   --fs-h2:   clamp(2.25rem, 6vw, 4.5rem);   /* títulos de sección: 36–72px */
@@ -45,7 +45,7 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 img, iframe, svg { display: block; max-width: 100%; }
-h1, h2, h3, h4 { font-family: var(--font-display); color: inherit; letter-spacing: -0.02em; line-height: 1.08; margin: 0; font-weight: 700; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: inherit; letter-spacing: -0.02em; line-height: 1.08; margin: 0; font-weight: 800; }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; text-underline-offset: .18em; }
 a:hover { opacity: .75; }
@@ -66,12 +66,12 @@ a:hover { opacity: .75; }
 .kicker a { color: inherit; text-decoration: none; }
 .kicker a:hover { text-decoration: underline; }
 .kicker .num { font-variant-numeric: tabular-nums; }
-.on-dark .kicker { color: #fff; }
+.on-dark .kicker { color: var(--gold); }
 
 /* Bloques editoriales */
 .block { padding-block: clamp(40px, 7vw, 88px); }
 .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: clamp(20px, 3vw, 36px); }
-.block-head h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1; }
+.block-head h2 { font-size: var(--fs-h2); font-weight: 800; line-height: 1; }
 .block-head .count { font-size: var(--fs-kicker); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 
 .more-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .95rem; text-decoration: underline; color: inherit; }
@@ -86,7 +86,7 @@ a:hover { opacity: .75; }
 .btn-navy { background: var(--navy-900); color: var(--white); }
 .btn-navy:hover { background: var(--blue-700); color: var(--white); opacity: 1; }
 .btn-ink { background: var(--ink); color: var(--white); }
-.btn-ink:hover { background: #003a73; color: var(--white); opacity: 1; }
+.btn-ink:hover { background: var(--navy-800); color: var(--white); opacity: 1; }
 .btn-ghost { background: var(--white); color: var(--ink); border: 2px solid var(--ink); min-height: 48px; padding: 0 22px; }
 .btn-ghost:hover { background: var(--wash); opacity: 1; }
 .btn-ghost[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }

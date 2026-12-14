@@ -145,7 +145,9 @@ export function Portada({ idioma, edicion }: { idioma: Idioma; edicion: Edicion 
       {edicion.event && <ReservaFecha idioma={idioma} evento={edicion.event} />}
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'around')} titulo={t.enElColegio} id="titulo-colegio" />
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'community')} titulo={t.comunidad} id="titulo-comunidad" tarjetas />
-      <Cierre idioma={idioma} />
+      <div className="container">
+        <Cierre idioma={idioma} secciones={[...new Set(edicion.stories.map((noticia) => noticia.section))]} />
+      </div>
     </>
   );
 }

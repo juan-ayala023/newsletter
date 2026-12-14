@@ -12,14 +12,11 @@ export type Bloque =
   | { tipo: 'filas'; noticias: Noticia[] }
   | { tipo: 'evento' };
 
-const AZUL = '#004990';
-const DORADO = '#C88A12';
-const GRIS = '#6D6E71';
-const FUENTE = "font-family:Roboto,Arial,Helvetica,sans-serif;";
-const colores: Record<string, string> = {
-  'early-years': '#F37021', 'elementary-school': '#00AEEF', 'columbus-life': '#00AEEF', 'middle-school': '#8E278F',
-  'asopaf': '#8E278F', 'high-school': '#EC008C', 'administration': '#EC008C', 'tcs-foundation': '#92C83E',
-};
+// Misma paleta del sitio (estilos/base.css).
+const AZUL = '#0b2e5c';
+const DORADO = '#F2B233';
+const GRIS = '#2b3440';
+const FUENTE = "font-family:Inter,Helvetica,Arial,sans-serif;";
 const redes = [
   ['instagram', '@thecolumbusschool', 'https://www.instagram.com/thecolumbusschool'],
   ['facebook', '@thecolumbusschool', 'https://www.facebook.com/thecolumbusschool'],
@@ -58,7 +55,7 @@ export function correoHtml(edicion: Edicion, idioma: Idioma, base: string, bloqu
   const parrafo = (texto: string, color = GRIS, alineado = 'left') =>
     `<p style="${FUENTE}font-size:14px;line-height:21px;color:${color};margin:8px 0 14px;text-align:${alineado};">${escapar(texto)}</p>`;
   const boton = (texto: string, enlace: string, color: string) =>
-    `<a href="${escapar(enlace)}" style="${FUENTE}display:inline-block;background:${color};color:#ffffff;font-size:13px;font-weight:bold;text-decoration:none;padding:11px 24px;border-radius:999px;">${escapar(texto)}</a>`;
+    `<a href="${escapar(enlace)}" style="${FUENTE}display:inline-block;background:${color};color:${color === DORADO ? AZUL : '#ffffff'};font-size:13px;font-weight:bold;text-decoration:none;padding:11px 24px;border-radius:999px;">${escapar(texto)}</a>`;
 
   // Foto de la noticia; si todavía no hay archivo, un recuadro con su descripción.
   const imagen = (noticia: Noticia, ancho: number, alto: number) => {
@@ -66,12 +63,12 @@ export function correoHtml(edicion: Edicion, idioma: Idioma, base: string, bloqu
     const enlace = url(rutaNoticia(idioma, edicion.number, noticia.slug));
     const dentro = noticia.media.image
       ? `<img src="${escapar(url(noticia.media.image))}" width="${ancho}" alt="${escapar(etiqueta)}" style="display:block;width:100%;height:auto;border:0;border-radius:12px;">`
-      : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="${alto}" align="center" bgcolor="#E5EDF4" style="${FUENTE}font-size:11px;color:${GRIS};border-radius:12px;padding:0 10px;">${escapar(etiqueta)}</td></tr></table>`;
+      : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td height="${alto}" align="center" bgcolor="#dfe7f1" style="${FUENTE}font-size:11px;color:${GRIS};border-radius:12px;padding:0 10px;">${escapar(etiqueta)}</td></tr></table>`;
     return `<a href="${escapar(enlace)}" style="text-decoration:none;">${dentro}</a>`;
   };
 
   const texto = (noticia: Noticia, tamano: number, colorTitulo: string, colorTexto = GRIS, alineado = 'left') => {
-    const color = colores[noticia.section] ?? DORADO;
+    const color = colorTexto === GRIS ? AZUL : DORADO;
     const enlace = url(rutaNoticia(idioma, edicion.number, noticia.slug));
     return `<p style="${FUENTE}font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:${colorTexto === GRIS ? AZUL : '#ffffff'};margin:0 0 6px;text-align:${alineado};">${dosCifras(noticia.n)} · ${escapar(nombresSeccion[noticia.section][idioma])}</p>
 <h2 style="${FUENTE}font-size:${tamano}px;line-height:${Math.round(tamano * 1.15)}px;color:${colorTitulo};margin:0;text-align:${alineado};">${escapar(noticia.title[idioma])}</h2>
@@ -89,7 +86,7 @@ ${parrafo(noticia.excerpt[idioma], colorTexto, alineado)}
         return fila(imagen(bloque.noticia, 552, 300) + `<div style="padding-top:16px;">${texto(bloque.noticia, 28, AZUL)}</div>`, 'padding:24px;');
       case 'franja':
         return fila(dos(
-          texto(bloque.noticia, 22, colores[bloque.noticia.section] ?? '#ffffff', '#ffffff'),
+          texto(bloque.noticia, 22, DORADO, '#ffffff'),
           imagen(bloque.noticia, 225, 220), 58), 'padding:24px 16px;', AZUL);
       case 'tarjetas': {
         const parejas = [];
@@ -98,13 +95,13 @@ ${parrafo(noticia.excerpt[idioma], colorTexto, alineado)}
           const tarjeta = (n?: Noticia) => (n ? `${imagen(n, 268, 170)}<div style="padding:14px 4px 22px;">${texto(n, 18, AZUL)}</div>` : '');
           parejas.push(dos(tarjeta(a), tarjeta(b)));
         }
-        return fila(parejas.join(''), 'padding:24px 16px 4px;', '#E8EEFF');
+        return fila(parejas.join(''), 'padding:24px 16px 4px;', '#eef2f7');
       }
       case 'filas':
         return bloque.noticias.map((noticia, i) => {
           const foto = imagen(noticia, 230, 160);
           const cuerpo = texto(noticia, 18, AZUL);
-          return fila(i % 2 ? dos(foto, cuerpo, 42) : dos(cuerpo, foto, 58), 'padding:20px 16px;', i % 2 ? '#F9F3E7' : '#ffffff');
+          return fila(i % 2 ? dos(foto, cuerpo, 42) : dos(cuerpo, foto, 58), 'padding:20px 16px;', i % 2 ? '#faf9f5' : '#ffffff');
         }).join('');
       case 'evento': {
         const evento = edicion.event;
@@ -112,8 +109,8 @@ ${parrafo(noticia.excerpt[idioma], colorTexto, alineado)}
         const caja = `<p style="${FUENTE}font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:${AZUL};margin:0 0 6px;">${escapar(evento.kicker[idioma])}</p>
 <h2 style="${FUENTE}font-size:26px;line-height:30px;color:${AZUL};margin:0;">${escapar(evento.title[idioma])}</h2>
 <p style="${FUENTE}font-size:15px;font-weight:bold;color:${AZUL};margin:8px 0 0;">${escapar(evento.time[idioma])}</p>
-${parrafo(evento.text[idioma], GRIS, 'center')}${boton(evento.cta[idioma], evento.url, DORADO)}`;
-        return fila(tabla(fila(caja, `border:2px solid ${DORADO};border-radius:14px;padding:24px;text-align:center;`)), 'padding:24px;');
+${parrafo(evento.text[idioma], GRIS, 'center')}${boton(evento.cta[idioma], evento.url, AZUL)}`;
+        return fila(tabla(fila(caja, 'border-radius:14px;padding:24px;text-align:center;', DORADO)), 'padding:24px;');
       }
     }
   };

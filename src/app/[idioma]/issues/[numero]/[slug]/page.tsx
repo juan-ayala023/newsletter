@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Antetitulo } from '../../../../../componentes/Antetitulo';
+import { Cierre } from '../../../../../componentes/Cierre';
 import { Compartir } from '../../../../../componentes/Compartir';
 import { Medio } from '../../../../../componentes/Medio';
 import { Tarjeta } from '../../../../../componentes/Tarjeta';
@@ -77,6 +78,7 @@ export default async function PaginaNoticia({ params }: Parametros) {
           {noticia.body?.[idioma].split(/\n{2,}/).map((parrafo, i) => <p key={i} className="parrafo">{parrafo}</p>)}
           {!noticia.body && noticia.legacyUrl && <a className="more-link" href={noticia.legacyUrl} target="_blank" rel="noopener">{t.verOriginal}</a>}
           <Compartir idioma={idioma} titulo={titulo} url={url} />
+          <Cierre idioma={idioma} secciones={[noticia.section]} />
           <nav className="pasar" aria-label={`${t.anterior} / ${t.siguiente}`}>
             {previa
               ? <a href={rutaNoticia(idioma, edicion.number, previa.slug)}><span className="direccion">← {t.anterior}</span><span className="t">{previa.title[idioma]}</span></a>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import '@fontsource-variable/roboto';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/inter';
 import '../../estilos/base.css';
 import '../../estilos/portada.css';
 import '../../estilos/interiores.css';
