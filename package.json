@@ -2,6 +2,7 @@
   "name": "tcs-newsletter",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -10,6 +11,8 @@
     "build": "next build",
     "start": "next start -p 4100 -H 127.0.0.1",
     "test": "node --experimental-strip-types --test pruebas/*.test.mjs",
+    "usuario": "node --experimental-strip-types comandos/usuario.mjs",
+    "importar": "node --experimental-strip-types comandos/importar.mjs",
     "revisar": "node --experimental-strip-types pruebas/revisar-documento.mjs"
   },
   "dependencies": {

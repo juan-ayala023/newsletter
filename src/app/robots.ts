@@ -2,5 +2,5 @@ import type { MetadataRoute } from 'next';
 import { URL_SITIO } from '../lib/sitio';
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', allow: '/', disallow: '/vista-previa/' }, sitemap: `${URL_SITIO}/sitemap.xml` };
+  return { rules: { userAgent: '*', allow: '/', disallow: ['/vista-previa/', '/panel/', '/api/'] }, sitemap: `${URL_SITIO}/sitemap.xml` };
 }

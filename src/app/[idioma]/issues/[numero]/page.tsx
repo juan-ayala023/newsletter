@@ -1,19 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Portada } from '../../../../componentes/Portada';
-import { buscarEdicion, listarEdiciones, type Idioma } from '../../../../lib/edicion';
+import type { Idioma } from '../../../../lib/edicion';
+import { edicionParaVer } from '../../../../lib/panel/sesion';
 import { alternas } from '../../../../lib/sitio';
 import { textos } from '../../../../lib/textos';
 
 type Parametros = { params: Promise<{ idioma: string; numero: string }> };
 
-export async function generateStaticParams() {
-  return (await listarEdiciones()).map((edicion) => ({ numero: String(edicion.number) }));
-}
-
 export async function generateMetadata({ params }: Parametros): Promise<Metadata> {
   const { idioma, numero } = (await params) as { idioma: Idioma; numero: string };
-  const edicion = await buscarEdicion(Number(numero));
+  const edicion = await edicionParaVer(Number(numero));
   if (!edicion) return {};
   return {
     title: `${textos[idioma].edicion} ${edicion.number}`,
@@ -24,7 +21,12 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
 
 export default async function PaginaEdicion({ params }: Parametros) {
   const { idioma, numero } = (await params) as { idioma: Idioma; numero: string };
-  const edicion = await buscarEdicion(Number(numero));
+  const edicion = await edicionParaVer(Number(numero));
   if (!edicion) notFound();
-  return <Portada idioma={idioma} edicion={edicion} />;
+  return (
+    <>
+      {edicion.preview && <p className="aviso-previa">Vista previa: esta edición todavía no está publicada.</p>}
+      <Portada idioma={idioma} edicion={edicion} />
+    </>
+  );
 }

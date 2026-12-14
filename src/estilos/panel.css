@@ -1,0 +1,43 @@
+/* Panel: sobrio, con los mismos colores del sitio. */
+.panel { background: var(--wash); font-size: .95rem; }
+.panel header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--gutter); background: var(--navy-900); color: var(--white); font-weight: 700; }
+.panel header form { flex-direction: row; align-items: center; }
+.panel header button.secundario { color: var(--white); border-color: var(--mist); }
+.panel main { max-width: 1000px; margin: 0 auto; padding: 24px var(--gutter) 80px; }
+.panel h1 { font-size: 1.75rem; margin-bottom: 16px; }
+.panel h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.panel h3 { font-size: 1rem; margin: 24px 0 8px; }
+.panel main a { color: var(--blue-700); text-decoration: underline; }
+.panel .estado { display: inline-block; vertical-align: middle; font: 700 .8rem var(--font-body); background: var(--gold); color: var(--navy-900); border-radius: 999px; padding: 4px 12px; }
+.panel .caja { background: var(--white); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; overflow-x: auto; }
+.panel .estrecha { max-width: 380px; margin: 40px auto; }
+.panel form { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.panel label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .85rem; }
+.panel input, .panel select, .panel textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid #b9c5d6; border-radius: 8px; background: var(--white); color: var(--ink); width: 100%; }
+.panel textarea { resize: vertical; }
+.panel .doble { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.panel .en-linea { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.panel .en-linea label { min-width: 180px; }
+.panel .corto { max-width: 240px; }
+.panel .casilla { flex-direction: row; align-items: center; gap: 8px; }
+.panel .casilla input { width: auto; }
+.panel fieldset { border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; gap: 12px; }
+.panel legend { font-weight: 700; padding: 0 6px; }
+.panel button { font: 700 .9rem var(--font-body); background: var(--navy-900); color: var(--white); border: 1px solid var(--navy-900); border-radius: 999px; padding: 9px 20px; cursor: pointer; align-self: flex-start; }
+.panel .en-linea button { align-self: flex-end; }
+.panel button.secundario { background: transparent; color: var(--navy-900); }
+.panel button.peligro { background: #a4262c; border-color: #a4262c; margin-top: 8px; }
+.panel button:disabled { opacity: .35; cursor: default; }
+.panel .botones { flex-direction: row; gap: 6px; }
+.panel .botones button { padding: 4px 12px; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.panel summary { cursor: pointer; color: var(--blue-700); }
+.panel summary h2 { display: inline; }
+.panel .enlaces { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.panel .enlaces span { display: flex; flex-wrap: wrap; gap: 14px; }
+.panel .aviso { padding: 10px 14px; border-radius: var(--radius); margin-bottom: 16px; font-weight: 600; }
+.panel .bien { background: #dff3e4; color: #14532d; }
+.panel .mal { background: #fde2e2; color: #7f1d1d; }
+.panel .faltan { background: #fff4d6; border-radius: var(--radius); padding: 10px 14px 10px 32px; }
+.panel .miniatura { max-width: 240px; border-radius: 8px; }

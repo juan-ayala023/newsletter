@@ -9,8 +9,6 @@ npm run build
 npm start
 ```
 
-Estado: solo está la portada de la edición 82, leída de `datos-semilla/`.
-
 ## Páginas
 
 | Ruta | Qué es |
@@ -23,17 +21,32 @@ Estado: solo está la portada de la edición 82, leída de `datos-semilla/`.
 | `/vista-previa/correo/` | Correo de la edición (`?edicion=81&idioma=en`; `&descargar=1` para el archivo) |
 | `/vista-previa/whatsapp/` | Texto para WhatsApp |
 
-Las vistas previas solo abren con `VISTA_PREVIA=true` (ver `.env.ejemplo`). En el
-servidor se dejan apagadas hasta que exista el panel con clave.
+## Panel
 
-Los datos salen de `datos-semilla/`. Las ediciones 80 y 81 son de muestra y se quitan antes de publicar.
+En `/panel/`. Antes, crear el usuario (la clave sale una sola vez):
+
+```
+npm run usuario -- correo "Nombre Apellido" aprobador
+```
+
+- **Edita**: crea y modifica ediciones y las envía a revisión.
+- **Aprueba**: además aprueba, programa la hora (de Medellín) y corrige lo publicado.
+- Se publica solo al llegar la hora; no hay tareas programadas.
+- Con sesión abierta, las páginas y el correo muestran también los borradores.
+
+## Datos
+
+Mientras no estén las tablas en SQL Server, todo se guarda en `datos/` (fuera de git):
+ediciones, usuarios, sesiones, votos y fotos. La primera vez se parte de `datos-semilla/`.
+Las ediciones 80 y 81 son de muestra y se quitan antes de publicar.
 
 ## Importación desde la plantilla
 
 `src/lib/watson/` lee las tablas de la plantilla de insumos y arma un borrador con avisos.
-Todavía no se conecta a Google ni guarda nada.
+Todavía no se conecta a Google; se puede probar con un .docx (queda en borrador y no duplica):
 
 ```
 npm test
-npm run revisar -- "ruta/al/documento.docx"
+npm run revisar  -- "ruta/al/documento.docx"
+npm run importar -- "ruta/al/documento.docx"
 ```

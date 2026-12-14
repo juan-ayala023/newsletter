@@ -1,8 +1,6 @@
-// Datos de las ediciones. Hoy salen de datos-semilla; cuando estén las tablas en
-// SQL Server solo cambia este archivo (por eso las funciones ya son asíncronas).
-import semilla80 from '../../datos-semilla/edicion-080.json';
-import semilla81 from '../../datos-semilla/edicion-081.json';
-import semilla82 from '../../datos-semilla/edicion-082.json';
+// Lo que ve el público: solo las ediciones publicadas. El guardado está en panel/almacen.ts.
+import { leerEdiciones } from './panel/almacen';
+import { publicada } from './panel/reglas';
 
 export type Idioma = 'es' | 'en';
 export type Bilingue = Record<Idioma, string>;
@@ -20,6 +18,9 @@ export type Noticia = {
   body?: Bilingue;
   media: Medio;
   legacyUrl?: string;
+  author?: string;
+  button?: { text: Bilingue; url: string };
+  origin?: string; // tabla del documento de donde se importó
 };
 
 export type Evento = {
@@ -43,28 +44,33 @@ export type Edicion = {
 
 export type Referencia = { edicion: Edicion; noticia: Noticia };
 
-const todas: Edicion[] = ([semilla80, semilla81, semilla82] as unknown as Edicion[])
-  .map((edicion) => ({ ...edicion, stories: [...edicion.stories].sort((a, b) => a.n - b.n) }))
-  .sort((a, b) => b.number - a.number);
+const ordenar = <T extends Edicion>(edicion: T) => ({ ...edicion, stories: [...edicion.stories].sort((a, b) => a.n - b.n) });
 
 /** De la más reciente a la más antigua. */
 export async function listarEdiciones() {
-  return todas;
+  return (await leerEdiciones()).filter((edicion) => publicada(edicion)).map(ordenar).sort((a, b) => b.number - a.number);
 }
 
 /** La de número más alto que no sea de muestra. */
 export async function ultimaEdicion() {
+  const todas = await listarEdiciones();
   return todas.find((edicion) => !edicion.demo) ?? todas[0];
 }
 
 export async function buscarEdicion(numero: number) {
-  return todas.find((edicion) => edicion.number === numero);
+  return (await listarEdiciones()).find((edicion) => edicion.number === numero);
 }
 
-const referencias = () => todas.flatMap((edicion) => edicion.stories.map((noticia) => ({ edicion, noticia })));
+/** Incluye borradores: solo para quien tiene sesión en el panel. */
+export async function cualquierEdicion(numero: number) {
+  const edicion = (await leerEdiciones()).find((e) => e.number === numero);
+  return edicion && ordenar(edicion);
+}
+
+const referencias = async () => (await listarEdiciones()).flatMap((edicion) => edicion.stories.map((noticia) => ({ edicion, noticia })));
 
 export async function noticiasDeSeccion(seccion: string): Promise<Referencia[]> {
-  return referencias().filter(({ noticia }) => noticia.section === seccion);
+  return (await referencias()).filter(({ noticia }) => noticia.section === seccion);
 }
 
 // Para buscar sin importar tildes ni mayúsculas.
@@ -72,7 +78,7 @@ const simplificar = (texto: string) => texto.normalize('NFD').replace(/\p{Diacri
 
 export async function buscarNoticias(idioma: Idioma, consulta: string, seccion: string): Promise<Referencia[]> {
   const palabras = simplificar(consulta).split(/\s+/).filter(Boolean);
-  return referencias().filter(({ noticia }) => {
+  return (await referencias()).filter(({ noticia }) => {
     if (seccion && noticia.section !== seccion) return false;
     const texto = simplificar(`${noticia.title[idioma]} ${noticia.excerpt[idioma]} ${noticia.body?.[idioma] ?? ''}`);
     return palabras.every((palabra) => texto.includes(palabra));

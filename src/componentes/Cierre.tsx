@@ -1,13 +1,20 @@
 'use client';
 // Encuesta de satisfacción por sección, para ver cómo evoluciona cada una.
-// Todavía no guarda los votos: eso llega con la base de datos.
 import { useState } from 'react';
 import type { Idioma } from '../lib/edicion';
 import { nombresSeccion, textos } from '../lib/textos';
 
-export function Cierre({ idioma, secciones }: { idioma: Idioma; secciones: string[] }) {
+export function Cierre({ idioma, edicion, secciones }: { idioma: Idioma; edicion: number; secciones: string[] }) {
   const t = textos[idioma];
   const [votos, setVotos] = useState<Record<string, string>>({});
+
+  // Si falla el envío no se molesta al lector: la encuesta es opcional.
+  const votar = (seccion: string, opcion: string) => {
+    if (votos[seccion]) return; // un voto por sección en cada visita
+    setVotos({ ...votos, [seccion]: opcion });
+    const valor = 3 - (t.opiniones as readonly string[]).indexOf(opcion);
+    fetch('/api/voto/', { method: 'POST', body: JSON.stringify({ edicion, seccion, valor, idioma }) }).catch(() => {});
+  };
 
   return (
     <section className="cierre" aria-labelledby="titulo-opinion">
@@ -20,7 +27,7 @@ export function Cierre({ idioma, secciones }: { idioma: Idioma; secciones: strin
             <div className="opciones">
               {t.opiniones.map((opcion) => (
                 <button key={opcion} type="button" className="btn btn-ghost" aria-pressed={votos[seccion] === opcion}
-                  onClick={() => setVotos({ ...votos, [seccion]: opcion })}>{opcion}</button>
+                  onClick={() => votar(seccion, opcion)}>{opcion}</button>
               ))}
             </div>
           </div>

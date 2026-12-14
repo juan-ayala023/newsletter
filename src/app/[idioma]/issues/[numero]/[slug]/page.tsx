@@ -5,20 +5,16 @@ import { Cierre } from '../../../../../componentes/Cierre';
 import { Compartir } from '../../../../../componentes/Compartir';
 import { Medio } from '../../../../../componentes/Medio';
 import { Tarjeta } from '../../../../../componentes/Tarjeta';
-import { buscarEdicion, fechaLarga, listarEdiciones, noticiasDeSeccion, rutaEdicion, rutaNoticia, rutaSeccion, type Idioma } from '../../../../../lib/edicion';
+import { fechaLarga, noticiasDeSeccion, rutaEdicion, rutaNoticia, rutaSeccion, type Idioma } from '../../../../../lib/edicion';
+import { edicionParaVer } from '../../../../../lib/panel/sesion';
 import { alternas, URL_SITIO } from '../../../../../lib/sitio';
 import { nombresSeccion, textos } from '../../../../../lib/textos';
 
 type Parametros = { params: Promise<{ idioma: string; numero: string; slug: string }> };
 
-export async function generateStaticParams() {
-  return (await listarEdiciones()).flatMap((edicion) =>
-    edicion.stories.map((noticia) => ({ numero: String(edicion.number), slug: noticia.slug })));
-}
-
 async function buscar(params: Parametros['params']) {
   const { idioma, numero, slug } = await params;
-  const edicion = await buscarEdicion(Number(numero));
+  const edicion = await edicionParaVer(Number(numero));
   const posicion = edicion?.stories.findIndex((noticia) => noticia.slug === slug) ?? -1;
   if (!edicion || posicion < 0) notFound();
   return { idioma: idioma as Idioma, edicion, posicion, noticia: edicion.stories[posicion] };
@@ -76,9 +72,11 @@ export default async function PaginaNoticia({ params }: Parametros) {
         <div className="container angosto">
           <p className="entradilla">{noticia.excerpt[idioma]}</p>
           {noticia.body?.[idioma].split(/\n{2,}/).map((parrafo, i) => <p key={i} className="parrafo">{parrafo}</p>)}
+          {noticia.author && <p className="meta">{noticia.author}</p>}
+          {noticia.button && <p><a className="btn btn-navy" href={noticia.button.url} target="_blank" rel="noopener">{noticia.button.text[idioma] || t.leerHistoria}</a></p>}
           {!noticia.body && noticia.legacyUrl && <a className="more-link" href={noticia.legacyUrl} target="_blank" rel="noopener">{t.verOriginal}</a>}
           <Compartir idioma={idioma} titulo={titulo} url={url} />
-          <Cierre idioma={idioma} secciones={[noticia.section]} />
+          <Cierre idioma={idioma} edicion={edicion.number} secciones={[noticia.section]} />
           <nav className="pasar" aria-label={`${t.anterior} / ${t.siguiente}`}>
             {previa
               ? <a href={rutaNoticia(idioma, edicion.number, previa.slug)}><span className="direccion">← {t.anterior}</span><span className="t">{previa.title[idioma]}</span></a>

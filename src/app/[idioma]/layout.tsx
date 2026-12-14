@@ -11,8 +11,9 @@ import { ultimaEdicion, type Idioma } from '../../lib/edicion';
 import { URL_SITIO } from '../../lib/sitio';
 import { textos } from '../../lib/textos';
 
-// Solo existen /es y /en. Cuando las ediciones salgan de la base, esto se cambia
-// para que las nuevas no den 404.
+// Se arma en cada visita: una edición programada aparece sola a su hora.
+export const dynamic = 'force-dynamic';
+// Solo existen /es y /en.
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ idioma: 'en' }, { idioma: 'es' }];
 

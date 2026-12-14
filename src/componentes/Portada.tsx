@@ -21,7 +21,7 @@ function Encabezado({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
         <h1 id="titulo-portada">{t.titulo} <span className="acento">{t.tituloAcento}</span></h1>
         <ul className="cifras">
           {cifras.map((cifra) => <li key={cifra.nombre} className="cifra">{cifra.total} {cifra.nombre}</li>)}
-          <li className="frase">{edicion.tagline[idioma]}</li>
+          {edicion.tagline[idioma] && <li className="frase">{edicion.tagline[idioma]}</li>}
         </ul>
       </div>
     </section>
@@ -29,13 +29,14 @@ function Encabezado({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
 }
 
 function EnBreve({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
+  if (edicion.brief.length === 0) return null;
   return (
     <section className="container en-breve" aria-labelledby="titulo-breve">
       <h2 id="titulo-breve">{textos[idioma].enBreve}</h2>
       <ol>
         {edicion.brief.map((punto, i) => (
-          <li key={punto.target}>
-            <a href={`#${punto.target}`}>
+          <li key={i}>
+            <a href={punto.target ? `#${punto.target}` : undefined}>
               <span className="n" aria-hidden="true">{i + 1}</span>
               <span className="t">{punto.text[idioma]}</span>
             </a>
@@ -146,7 +147,7 @@ export function Portada({ idioma, edicion }: { idioma: Idioma; edicion: Edicion 
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'around')} titulo={t.enElColegio} id="titulo-colegio" />
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'community')} titulo={t.comunidad} id="titulo-comunidad" tarjetas />
       <div className="container">
-        <Cierre idioma={idioma} secciones={[...new Set(edicion.stories.map((noticia) => noticia.section))]} />
+        <Cierre idioma={idioma} edicion={edicion.number} secciones={[...new Set(edicion.stories.map((noticia) => noticia.section))]} />
       </div>
     </>
   );

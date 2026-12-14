@@ -3,6 +3,8 @@ import { listarEdiciones } from '../lib/edicion';
 import { URL_SITIO } from '../lib/sitio';
 import { nombresSeccion } from '../lib/textos';
 
+export const dynamic = 'force-dynamic';
+
 export default async function mapa(): Promise<MetadataRoute.Sitemap> {
   const ediciones = (await listarEdiciones()).filter((edicion) => !edicion.demo);
   const rutas = [
