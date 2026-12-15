@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const configuracion = {
   trailingSlash: true,
+  // Las ediciones de ejemplo se leen con fs en tiempo de ejecución; sin esto Vercel no las empaqueta.
+  outputFileTracingIncludes: { '/**': ['./datos-semilla/**'] },
   // Para subir fotos desde el panel (el tope real por foto es 3 MB).
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async headers() {
