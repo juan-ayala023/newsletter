@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { claveCorrecta, hashClave } from '../src/lib/panel/claves.ts';
-import { alEditar, desdeBogota, edicionVacia, horaBogota, importarBorrador, pendientes, publicada } from '../src/lib/panel/reglas.ts';
+import { alEditar, avisos, desdeBogota, edicionVacia, horaBogota, importarBorrador, pendientes, publicada } from '../src/lib/panel/reglas.ts';
 import { leerPlantilla } from '../src/lib/watson/plantilla.ts';
 
 const aprobada = (publishAt) => ({ ...edicionVacia(90, '2027-01-14'), status: 'aprobada', publishAt });
@@ -48,6 +48,15 @@ test('no se aprueba con un idioma incompleto', () => {
   importarBorrador(e, leerPlantilla(tablas));
   e.stories[0].excerpt.en = '';
   assert.equal(pendientes(e).length, 1);
+});
+
+test('avisa, sin impedir, cuando una sección pasa de 3 historias o falta la imagen', () => {
+  const e = edicionVacia(90, '2027-01-14');
+  const historia = (i) => ({ n: i, slug: 'h' + i, section: 'alumni', block: 'around', title: { es: 'H' + i, en: 'H' + i }, excerpt: { es: 'r', en: 'r' }, media: { type: 'photo', label: { es: '', en: '' } } });
+  e.stories = [1, 2, 3, 4].map(historia);
+  assert.equal(avisos(e).filter((a) => a.includes('máximo 3')).length, 1);
+  assert.equal(avisos(e).filter((a) => a.includes('sin foto') || a.includes('no tiene foto')).length, 4);
+  assert.deepEqual(pendientes(e), []);
 });
 
 test('las claves se guardan con hash', () => {

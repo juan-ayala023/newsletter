@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Avisos, Doble, ElegirBloque, ElegirSeccion, nombresBloque } from '../../../../componentes/panel/Campos';
 import { cualquierEdicion } from '../../../../lib/edicion';
-import { horaBogota, pendientes, publicada, situacion } from '../../../../lib/panel/reglas';
+import { avisos, horaBogota, pendientes, publicada, situacion } from '../../../../lib/panel/reglas';
 import { exigirUsuario } from '../../../../lib/panel/sesion';
 import { nombresSeccion } from '../../../../lib/textos';
 import { cambiarEstado, crearHistoria, guardarEvento, guardarPortada, moverHistoria, quitarHistoria } from '../../acciones';
@@ -20,6 +20,7 @@ export default async function EditarEdicion({ params, searchParams }: Props) {
   const numero = <input type="hidden" name="numero" value={edicion.number} />;
   const aprueba = usuario.role === 'aprobador';
   const faltan = pendientes(edicion);
+  const revisar = avisos(edicion);
   const evento = edicion.event;
   const enVivo = publicada(edicion);
 
@@ -42,6 +43,7 @@ export default async function EditarEdicion({ params, searchParams }: Props) {
           ))}
         </p>
         {faltan.length > 0 && <ul className="faltan">{faltan.map((f) => <li key={f}>{f}</li>)}</ul>}
+        {revisar.length > 0 && <ul className="revisar">{revisar.map((a) => <li key={a}>{a}</li>)}</ul>}
         {edicion.status === 'aprobada' && (
           <p>Aprobada por {edicion.approvedBy ?? 'la carga inicial'}. {enVivo ? 'Está publicada desde' : 'Se publica'} el {horaBogota(edicion.publishAt!).replace('T', ' a las ')}.</p>
         )}

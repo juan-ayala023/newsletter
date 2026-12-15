@@ -40,4 +40,6 @@
 .panel .bien { background: #dff3e4; color: #14532d; }
 .panel .mal { background: #fde2e2; color: #7f1d1d; }
 .panel .faltan { background: #fff4d6; border-radius: var(--radius); padding: 10px 14px 10px 32px; }
+.panel .ayuda { font-weight: 400; color: var(--slate); }
+.panel .revisar { background: #eef2f7; border-radius: var(--radius); padding: 10px 14px 10px 32px; color: var(--slate); }
 .panel .miniatura { max-width: 240px; border-radius: 8px; }

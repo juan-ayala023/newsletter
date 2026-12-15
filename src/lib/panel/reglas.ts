@@ -1,5 +1,6 @@
 // Reglas de publicación, aprobación e importación. Sin archivos ni Next: se prueban solas.
 import type { Edicion, Noticia } from '../edicion';
+import { nombresSeccion } from '../textos.ts';
 import type { Borrador } from '../watson/plantilla';
 import type { EdicionGuardada, Rol } from './almacen';
 
@@ -42,6 +43,18 @@ export function pendientes(e: Edicion) {
   }
   if (e.brief.some((p) => !p.text.es || !p.text.en)) faltan.push('Un punto de «En breve» está en un solo idioma.');
   return faltan;
+}
+
+/** Cosas a revisar que no impiden aprobar. */
+export function avisos(e: Edicion) {
+  const lista: string[] = [];
+  const porSeccion = new Map<string, number>();
+  for (const n of e.stories) porSeccion.set(n.section, (porSeccion.get(n.section) ?? 0) + 1);
+  for (const [seccion, total] of porSeccion)
+    if (total > 3) lista.push(`La sección «${nombresSeccion[seccion]?.es ?? seccion}» tiene ${total} historias; la plantilla pide máximo 3.`);
+  for (const n of e.stories)
+    if (!n.media.image && !n.media.vimeoId) lista.push(`«${n.title.es || n.title.en}» no tiene foto ni video.`);
+  return lista;
 }
 
 export const horaBogota = (iso: string) => new Date(Date.parse(iso) - 5 * 3600_000).toISOString().slice(0, 16);

@@ -32,6 +32,8 @@ npm run usuario -- correo "Nombre Apellido" aprobador
 - **Edita**: crea y modifica ediciones y las envía a revisión.
 - **Aprueba**: además aprueba, programa la hora (de Medellín) y corrige lo publicado.
 - Se publica solo al llegar la hora; no hay tareas programadas.
+- Las fotos (JPG, PNG, WebP o HEIC de iPhone) se convierten a JPG de máximo 2000 px en el navegador antes de subirse; así no se necesita nada extra en el servidor y se borra la ubicación de la foto. Los videos van por Vimeo.
+- Avisos sin bloqueo al revisar: más de 3 historias en una sección, o historias sin foto ni video.
 - Con sesión abierta, las páginas y el correo muestran también los borradores.
 
 ## Datos

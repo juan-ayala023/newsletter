@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CampoFoto } from '../../../../../../componentes/panel/CampoFoto';
 import { Avisos, Doble, ElegirBloque, ElegirSeccion } from '../../../../../../componentes/panel/Campos';
 import { cualquierEdicion } from '../../../../../../lib/edicion';
 import { exigirUsuario } from '../../../../../../lib/panel/sesion';
@@ -47,7 +48,7 @@ export default async function EditarHistoria({ params, searchParams }: Props) {
                 <label className="casilla"><input type="checkbox" name="quitar_foto" /> Quitar esta foto</label>
               </>
             )}
-            <label>Foto (JPG o PNG, máximo 3 MB)<input type="file" name="foto" accept="image/jpeg,image/png" /></label>
+            <CampoFoto />
             <label>Video de Vimeo (enlace o número)<input name="vimeo" maxLength={200} defaultValue={noticia.media.vimeoId ?? ''} /></label>
             <Doble nombre="pie" rotulo="Descripción de la foto o video" valor={noticia.media.label} maximo={300} />
           </fieldset>
