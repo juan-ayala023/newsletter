@@ -85,7 +85,11 @@ export async function buscarNoticias(idioma: Idioma, consulta: string, seccion: 
   });
 }
 
-export const noticiasDe = (edicion: Edicion, bloque: string) => edicion.stories.filter((noticia) => noticia.block === bloque);
+// ASOPAF siempre va de última dentro de su bloque (el orden relativo del resto se mantiene).
+export const noticiasDe = (edicion: Edicion, bloque: string) => {
+  const lista = edicion.stories.filter((noticia) => noticia.block === bloque);
+  return [...lista.filter((n) => n.section !== 'asopaf'), ...lista.filter((n) => n.section === 'asopaf')];
+};
 
 export const rutaEdicion = (idioma: Idioma, numero: number) => `/${idioma}/issues/${numero}/`;
 export const rutaNoticia = (idioma: Idioma, numero: number, slug: string) => `/${idioma}/issues/${numero}/${slug}/`;

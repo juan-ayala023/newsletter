@@ -10,7 +10,7 @@
   & .migas li + li::before { content: '›'; margin-right: 8px; }
 }
 .compartir {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 0 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line);
   & .rotulo { font-size: var(--fs-kicker); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-right: 4px; }
 }
 .pasar {

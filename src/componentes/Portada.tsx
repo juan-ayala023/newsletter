@@ -3,7 +3,6 @@ import { fechaLarga, noticiasDe, rutaNoticia, type Edicion, type Idioma, type No
 import { textos } from '../lib/textos';
 import { Antetitulo } from './Antetitulo';
 import { Tarjeta } from './Tarjeta';
-import { Cierre } from './Cierre';
 import { Medio } from './Medio';
 
 function Encabezado({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
@@ -146,9 +145,6 @@ export function Portada({ idioma, edicion }: { idioma: Idioma; edicion: Edicion 
       {edicion.event && <ReservaFecha idioma={idioma} evento={edicion.event} />}
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'around')} titulo={t.enElColegio} id="titulo-colegio" />
       <Rejilla idioma={idioma} edicion={edicion} lista={noticiasDe(edicion, 'community')} titulo={t.comunidad} id="titulo-comunidad" tarjetas />
-      <div className="container">
-        <Cierre idioma={idioma} edicion={edicion.number} secciones={[...new Set(edicion.stories.map((noticia) => noticia.section))]} />
-      </div>
     </>
   );
 }

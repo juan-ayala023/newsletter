@@ -70,12 +70,12 @@ export default async function PaginaNoticia({ params }: Parametros) {
           <Medio idioma={idioma} medio={noticia.media} titulo={titulo} />
         </div>
         <div className="container angosto">
+          <Compartir idioma={idioma} titulo={titulo} url={url} />
           <p className="entradilla">{noticia.excerpt[idioma]}</p>
           {noticia.body?.[idioma].split(/\n{2,}/).map((parrafo, i) => <p key={i} className="parrafo">{parrafo}</p>)}
           {noticia.author && <p className="meta">{noticia.author}</p>}
           {noticia.button && <p><a className="btn btn-navy" href={noticia.button.url} target="_blank" rel="noopener">{noticia.button.text[idioma] || t.leerHistoria}</a></p>}
           {!noticia.body && noticia.legacyUrl && <a className="more-link" href={noticia.legacyUrl} target="_blank" rel="noopener">{t.verOriginal}</a>}
-          <Compartir idioma={idioma} titulo={titulo} url={url} />
           <Cierre idioma={idioma} edicion={edicion.number} secciones={[noticia.section]} />
           <nav className="pasar" aria-label={`${t.anterior} / ${t.siguiente}`}>
             {previa
