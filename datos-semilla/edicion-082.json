@@ -2,107 +2,238 @@
   "number": 82,
   "date": "2026-10-22",
   "demo": false,
-  "tagline": { "en": "80 Years · To Relive, To Remember", "es": "80 años · Para revivir, para recordar" },
+  "tagline": {
+    "en": "80 Years · To Relive, To Remember",
+    "es": "80 años · Para revivir, para recordar"
+  },
   "brief": [
-    { "target": "beyond-protecting-them-helping-them-grow",
-      "text": { "en": "Helping children grow means giving them the tools to get back up, not preventing every fall.",
-                "es": "Ayudar a los niños a crecer es darles las herramientas para levantarse, no evitar cada caída." } },
-    { "target": "talent-teamwork-passion-take-over-the-field",
-      "text": { "en": "Two videos to watch: the TCS Internal Tournament and our three new Robotics interns.",
-                "es": "Dos videos para ver: el Torneo Interno TCS y nuestros tres nuevos practicantes de Robótica." } },
-    { "target": "homecoming",
-      "text": { "en": "Alumni: the Homecoming Party is Saturday, November 14, at 7:00 p.m.",
-                "es": "Exalumnos: la Homecoming Party es el sábado 14 de noviembre a las 7:00 p. m." } }
+    {
+      "target": "beyond-protecting-them-helping-them-grow",
+      "text": {
+        "en": "Helping children grow means giving them the tools to get back up, not preventing every fall.",
+        "es": "Ayudar a los niños a crecer es darles las herramientas para levantarse, no evitar cada caída."
+      }
+    },
+    {
+      "target": "talent-teamwork-passion-take-over-the-field",
+      "text": {
+        "en": "Two videos to watch: the TCS Internal Tournament and our three new Robotics interns.",
+        "es": "Dos videos para ver: el Torneo Interno TCS y nuestros tres nuevos practicantes de Robótica."
+      }
+    },
+    {
+      "target": "homecoming",
+      "text": {
+        "en": "Alumni: the Homecoming Party is Saturday, November 14, at 7:00 p.m.",
+        "es": "Exalumnos: la Homecoming Party es el sábado 14 de noviembre a las 7:00 p. m."
+      }
+    }
   ],
   "stories": [
     {
-      "n": 1, "slug": "beyond-protecting-them-helping-them-grow", "section": "editorial", "block": "lead",
-      "title": { "en": "Beyond Protecting Them, Helping Them Grow", "es": "Más allá de protegerlos, ayudarlos a crecer" },
+      "n": 1,
+      "slug": "beyond-protecting-them-helping-them-grow",
+      "section": "editorial",
+      "block": "lead",
+      "title": {
+        "en": "Beyond Protecting Them, Helping Them Grow",
+        "es": "Más allá de protegerlos, ayudarlos a crecer"
+      },
       "excerpt": {
         "en": "How do we help our children grow? Sometimes, supporting them doesn't mean preventing them from falling, but rather giving them the tools to get back up, learn from conflicts, and develop the resilience and independence they need to move forward.",
         "es": "¿Cómo ayudamos a nuestros hijos a crecer? A veces, acompañarlos no significa evitar que caigan, sino darles las herramientas para levantarse, aprender de los conflictos y desarrollar la resiliencia y la independencia que necesitan para avanzar."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · Child learning to ice skate", "es": "Foto · Niño aprendiendo a patinar sobre hielo" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Basketball team on the court",
+          "es": "Foto · Equipo de baloncesto en la cancha"
+        },
+        "image": "/demo/editorial.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/editorial"
     },
     {
-      "n": 2, "slug": "talent-teamwork-passion-take-over-the-field", "section": "columbus-life", "block": "watch",
-      "title": { "en": "Talent, Teamwork and Passion Take Over the Field", "es": "Talento, trabajo en equipo y pasión se toman la cancha" },
+      "n": 2,
+      "slug": "talent-teamwork-passion-take-over-the-field",
+      "section": "columbus-life",
+      "block": "watch",
+      "title": {
+        "en": "Talent, Teamwork and Passion Take Over the Field",
+        "es": "Talento, trabajo en equipo y pasión se toman la cancha"
+      },
       "excerpt": {
         "en": "Talent, teamwork, and a passion for the sport took over the field at our TCS Internal Tournament! A day to celebrate effort, experience sporting values, and show that together we are stronger. Go Tigers!",
         "es": "¡El talento, el trabajo en equipo y la pasión por el deporte se tomaron la cancha en nuestro Torneo Interno TCS! Un día para celebrar el esfuerzo, vivir los valores deportivos y demostrar que juntos somos más fuertes. ¡Vamos, Tigres!"
       },
-      "media": { "type": "video", "vimeoId": "1238425518", "label": { "en": "Video · Students on the field", "es": "Video · Estudiantes en la cancha" } },
+      "media": {
+        "type": "video",
+        "vimeoId": "1238425518",
+        "label": {
+          "en": "Video · Students on the field",
+          "es": "Video · Estudiantes en la cancha"
+        }
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/columbus-life"
     },
     {
-      "n": 3, "slug": "meet-our-three-new-robotics-interns", "section": "tcs-foundation", "block": "watch",
-      "title": { "en": "Talent Knows No Bounds: Meet Our Three New Robotics Interns", "es": "El talento no tiene límites: conoce a nuestros tres nuevos practicantes de Robótica" },
+      "n": 3,
+      "slug": "meet-our-three-new-robotics-interns",
+      "section": "tcs-foundation",
+      "block": "watch",
+      "title": {
+        "en": "Talent Knows No Bounds: Meet Our Three New Robotics Interns",
+        "es": "El talento no tiene límites: conoce a nuestros tres nuevos practicantes de Robótica"
+      },
       "excerpt": {
         "en": "Three young people, a passion for technology, and a world of possibilities. Meet our new Robotics interns from the TCS Foundation's Connecti program, who are embarking on a learning, creativity, and innovation journey with our community. Welcome, Tigers!",
         "es": "Tres jóvenes, una pasión por la tecnología y un mundo de posibilidades. Conoce a los nuevos practicantes de Robótica del programa Connecti de la Fundación TCS, que inician un camino de aprendizaje, creatividad e innovación con nuestra comunidad. ¡Bienvenidos, Tigres!"
       },
-      "media": { "type": "video", "vimeoId": "1238438856", "label": { "en": "Video · Robotics interns", "es": "Video · Practicantes de Robótica" } },
+      "media": {
+        "type": "video",
+        "vimeoId": "1238438856",
+        "label": {
+          "en": "Video · Robotics interns",
+          "es": "Video · Practicantes de Robótica"
+        }
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/tcs-foundation"
     },
     {
-      "n": 5, "slug": "how-tcs-families-turn-reading-into-lifelong-memories", "section": "early-years", "block": "around",
-      "title": { "en": "How TCS Families Turn Reading Into Lifelong Memories", "es": "Cómo las familias TCS convierten la lectura en recuerdos para toda la vida" },
+      "n": 5,
+      "slug": "how-tcs-families-turn-reading-into-lifelong-memories",
+      "section": "early-years",
+      "block": "around",
+      "title": {
+        "en": "How TCS Families Turn Reading Into Lifelong Memories",
+        "es": "Cómo las familias TCS convierten la lectura en recuerdos para toda la vida"
+      },
       "excerpt": {
         "en": "A book can open up new worlds, spark curiosity, and strengthen family bonds. Discover how our TCS families have turned reading into an opportunity to connect, learn, and create memories that last a lifetime.",
         "es": "Un libro puede abrir nuevos mundos, despertar la curiosidad y fortalecer los lazos familiares. Descubre cómo nuestras familias TCS han convertido la lectura en una oportunidad para conectar, aprender y crear recuerdos que duran toda la vida."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · Children at the library", "es": "Foto · Niños en la biblioteca" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Self-portraits hanging in the classroom",
+          "es": "Foto · Autorretratos colgados en el salón"
+        },
+        "image": "/demo/early-years.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/ey"
     },
     {
-      "n": 6, "slug": "raising-readers-at-home", "section": "elementary-school", "block": "around",
-      "title": { "en": "From Picture Books to Great Adventures: Raising Readers at Home", "es": "De los libros ilustrados a las grandes aventuras: formando lectores en casa" },
+      "n": 6,
+      "slug": "raising-readers-at-home",
+      "section": "elementary-school",
+      "block": "around",
+      "title": {
+        "en": "From Picture Books to Great Adventures: Raising Readers at Home",
+        "es": "De los libros ilustrados a las grandes aventuras: formando lectores en casa"
+      },
       "excerpt": {
         "en": "Every family finds its own way to nurture a love of reading. Get inspired by their favorite books, reading routines, and tips for making reading a lifelong habit that grows with their children.",
         "es": "Cada familia encuentra su propia manera de cultivar el amor por la lectura. Inspírate con sus libros favoritos, sus rutinas de lectura y sus consejos para que leer sea un hábito que crezca con sus hijos."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · Family reading together", "es": "Foto · Familia leyendo junta" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Wonder wall with students’ notes",
+          "es": "Foto · Muro de preguntas con notas de los estudiantes"
+        },
+        "image": "/demo/elementary.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/es"
     },
     {
-      "n": 7, "slug": "seventh-graders-explore-competition-through-art", "section": "middle-school", "block": "around",
-      "title": { "en": "Seventh Graders Explore Competition Through Art", "es": "Estudiantes de séptimo exploran la competencia a través del arte" },
+      "n": 7,
+      "slug": "seventh-graders-explore-competition-through-art",
+      "section": "middle-school",
+      "block": "around",
+      "title": {
+        "en": "Seventh Graders Explore Competition Through Art",
+        "es": "Estudiantes de séptimo exploran la competencia a través del arte"
+      },
       "excerpt": {
         "en": "Competition can spark creativity, inspire effort, and teach us to grow together. Discover how our 7th graders explored its positive and negative effects through an artistic experience filled with imagination, collaboration, and healthy rivalry.",
         "es": "La competencia puede despertar la creatividad, inspirar el esfuerzo y enseñarnos a crecer juntos. Descubre cómo nuestros estudiantes de 7.° exploraron sus efectos positivos y negativos a través de una experiencia artística llena de imaginación, colaboración y sana rivalidad."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · 7th graders at work", "es": "Foto · Estudiantes de 7.° trabajando" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Soccer practice on the field",
+          "es": "Foto · Práctica de fútbol en la cancha"
+        },
+        "image": "/demo/futbol.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/ms"
     },
     {
-      "n": 8, "slug": "what-does-it-take-to-lead-a-successful-organization", "section": "high-school", "block": "around",
-      "title": { "en": "What Does It Take to Lead a Successful Organization?", "es": "¿Qué se necesita para liderar una organización exitosa?" },
+      "n": 8,
+      "slug": "what-does-it-take-to-lead-a-successful-organization",
+      "section": "high-school",
+      "block": "around",
+      "title": {
+        "en": "What Does It Take to Lead a Successful Organization?",
+        "es": "¿Qué se necesita para liderar una organización exitosa?"
+      },
       "excerpt": {
         "en": "In a special edition of The Character of Success, Juan Carlos Mora, President of Bancolombia, shared valuable insights with our High School students on innovation, humility, and lifelong learning.",
         "es": "En una edición especial de The Character of Success, Juan Carlos Mora, presidente de Bancolombia, compartió valiosas reflexiones con nuestros estudiantes de High School sobre innovación, humildad y aprendizaje permanente."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · Talk in the auditorium", "es": "Foto · Charla en el auditorio" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · Rope course in the forest",
+          "es": "Foto · Recorrido de cuerdas en el bosque"
+        },
+        "image": "/demo/high-school.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/hs"
     },
     {
-      "n": 9, "slug": "eighth-grade-families-drug-use-prevention", "section": "asopaf", "block": "community",
-      "title": { "en": "Eighth-Grade Families Join the Conversation on Drug Use Prevention", "es": "Las familias de octavo se suman a la conversación sobre prevención del consumo de drogas" },
+      "n": 9,
+      "slug": "eighth-grade-families-drug-use-prevention",
+      "section": "asopaf",
+      "block": "community",
+      "title": {
+        "en": "Eighth-Grade Families Join the Conversation on Drug Use Prevention",
+        "es": "Las familias de octavo se suman a la conversación sobre prevención del consumo de drogas"
+      },
       "excerpt": {
         "en": "We thank our 8th-grade families for participating in this conversation about drug use prevention. Together with our students, we continue to encourage reflection, informed decision-making, and a shared commitment to the well-being of our young people.",
         "es": "Agradecemos a nuestras familias de 8.° por participar en esta conversación sobre prevención del consumo de drogas. Junto con nuestros estudiantes, seguimos promoviendo la reflexión, la toma de decisiones informada y un compromiso compartido con el bienestar de nuestros jóvenes."
       },
-      "media": { "type": "photo", "label": { "en": "Photo · Families at the talk", "es": "Foto · Familias en la charla" } },
+      "media": {
+        "type": "photo",
+        "label": {
+          "en": "Photo · ASOPAF talk poster",
+          "es": "Foto · Afiche de la charla de ASOPAF"
+        },
+        "image": "/demo/asopaf.jpg"
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/asopaf"
     },
     {
-      "n": 10, "slug": "ai-strategy-smarter-ethical-secure-digital-future", "section": "administration", "block": "community",
-      "title": { "en": "An AI Strategy for a Smarter, More Ethical and Secure Digital Future", "es": "Una estrategia de IA para un futuro digital más inteligente, ético y seguro" },
+      "n": 10,
+      "slug": "ai-strategy-smarter-ethical-secure-digital-future",
+      "section": "administration",
+      "block": "community",
+      "title": {
+        "en": "An AI Strategy for a Smarter, More Ethical and Secure Digital Future",
+        "es": "Una estrategia de IA para un futuro digital más inteligente, ético y seguro"
+      },
       "excerpt": {
         "en": "At TCS, we are moving toward a smarter, more ethical, and secure digital future. Discover how our Artificial Intelligence strategy aims to enhance learning, optimize administrative processes, and protect our community's data through responsible innovation and a strong cybersecurity culture.",
         "es": "En TCS avanzamos hacia un futuro digital más inteligente, ético y seguro. Descubre cómo nuestra estrategia de Inteligencia Artificial busca potenciar el aprendizaje, optimizar los procesos administrativos y proteger los datos de nuestra comunidad mediante la innovación responsable y una sólida cultura de ciberseguridad."
       },
-      "media": { "type": "illustration", "label": { "en": "Illustration · AI strategy", "es": "Ilustración · Estrategia de IA" } },
+      "media": {
+        "type": "illustration",
+        "label": {
+          "en": "Illustration · AI strategy",
+          "es": "Ilustración · Estrategia de IA"
+        }
+      },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/administration"
     }
   ],
@@ -110,20 +241,38 @@
     "n": 4,
     "section": "alumni",
     "date": "2026-11-14T19:00:00-05:00",
-    "kicker": { "en": "04 · Alumni · Save the date", "es": "04 · Exalumnos · Reserva la fecha" },
-    "time": { "en": "November · Saturday · 7:00 p.m.", "es": "Noviembre · Sábado · 7:00 p. m." },
-    "title": { "en": "TCS Homecoming Party", "es": "Homecoming Party TCS" },
+    "kicker": {
+      "en": "04 · Alumni · Save the date",
+      "es": "04 · Exalumnos · Reserva la fecha"
+    },
+    "time": {
+      "en": "November · Saturday · 7:00 p.m.",
+      "es": "Noviembre · Sábado · 7:00 p. m."
+    },
+    "title": {
+      "en": "TCS Homecoming Party",
+      "es": "Homecoming Party TCS"
+    },
     "text": {
       "en": "If you're a TCS Alumni, this info is for you. The ultimate reunion is almost here: celebrating 80 years of pride and lifelong memories.",
       "es": "Si eres exalumno TCS, esta información es para ti. El gran reencuentro está cerca: celebramos 80 años de orgullo y recuerdos para toda la vida."
     },
-    "challengeTitle": { "en": "The Tiger Class Challenge", "es": "El Tiger Class Challenge" },
+    "challengeTitle": {
+      "en": "The Tiger Class Challenge",
+      "es": "El Tiger Class Challenge"
+    },
     "challengeText": {
       "en": "The generation with the highest turnout gets an incredible surprise during the event. Is your generation ready to win?",
       "es": "La promoción con mayor asistencia recibirá una sorpresa increíble durante el evento. ¿Tu promoción está lista para ganar?"
     },
-    "cta": { "en": "Secure your tickets", "es": "Asegura tus boletas" },
+    "cta": {
+      "en": "Secure your tickets",
+      "es": "Asegura tus boletas"
+    },
     "url": "https://homecomingtcs.columbus.edu.co/",
-    "signoff": { "en": "Once a Tiger, always a Tiger.", "es": "Once a Tiger, always a Tiger." }
+    "signoff": {
+      "en": "Once a Tiger, always a Tiger.",
+      "es": "Once a Tiger, always a Tiger."
+    }
   }
 }
