@@ -50,8 +50,7 @@
           "es": "Foto · Equipo de baloncesto en la cancha"
         },
         "image": "/demo/editorial.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/editorial"
+      }
     },
     {
       "n": 2,
@@ -74,8 +73,7 @@
           "es": "Video · Estudiantes en la cancha"
         },
         "image": "/demo/video-1.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/columbus-life"
+      }
     },
     {
       "n": 3,
@@ -98,8 +96,7 @@
           "es": "Video · Practicantes de Robótica"
         },
         "image": "/demo/video-2.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/tcs-foundation"
+      }
     },
     {
       "n": 5,
@@ -121,8 +118,7 @@
           "es": "Foto · Autorretratos colgados en el salón"
         },
         "image": "/demo/early-years.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/ey"
+      }
     },
     {
       "n": 6,
@@ -144,8 +140,7 @@
           "es": "Foto · Muro de preguntas con notas de los estudiantes"
         },
         "image": "/demo/elementary.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/es"
+      }
     },
     {
       "n": 7,
@@ -167,8 +162,7 @@
           "es": "Foto · Práctica de fútbol en la cancha"
         },
         "image": "/demo/futbol.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/ms"
+      }
     },
     {
       "n": 8,
@@ -190,8 +184,7 @@
           "es": "Foto · Recorrido de cuerdas en el bosque"
         },
         "image": "/demo/high-school.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/hs"
+      }
     },
     {
       "n": 9,
@@ -213,8 +206,7 @@
           "es": "Foto · Afiche de la charla de ASOPAF"
         },
         "image": "/demo/asopaf.jpg"
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/asopaf"
+      }
     },
     {
       "n": 10,
@@ -235,8 +227,7 @@
           "en": "Illustration · AI strategy",
           "es": "Ilustración · Estrategia de IA"
         }
-      },
-      "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/administration"
+      }
     }
   ],
   "event": {
