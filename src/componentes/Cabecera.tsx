@@ -8,7 +8,7 @@ export function Cabecera({ idioma }: { idioma: Idioma }) {
     <header className="cabecera">
       <div className="container">
         <div className="interior">
-          <a className="marca" href={`/${idioma}/`}><img src="/marca/logo-columbus-blanco.svg" alt={t.marca} width={68} height={52} /></a>
+          <a className="marca" href={`/${idioma}/`}><img src="/marca/logo-columbus-horizontal-blanco.svg" alt={t.marca} width={178} height={46} /></a>
           <nav className="derecha" aria-label={t.idioma}>
             <a className="archivo" href={`/${idioma}/issues/`}>{t.archivo}</a>
             <SelectorIdioma idioma={idioma} />
