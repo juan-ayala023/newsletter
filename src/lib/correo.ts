@@ -4,6 +4,7 @@
 // Reglas de correo: tablas, estilos en línea e imágenes PNG/JPG con dirección completa.
 import { dosCifras, fechaLarga, noticiasDe, rutaEdicion, rutaNoticia, type Edicion, type Idioma, type Noticia } from './edicion';
 import { nombresSeccion, textos } from './textos';
+import { pataVigente } from './pata';
 
 export type Bloque =
   | { tipo: 'principal'; noticia: Noticia }
@@ -127,7 +128,7 @@ ${parrafo(evento.text[idioma], GRIS, 'center')}${boton(evento.cta[idioma], event
 
   const pie =
     fila(`<a href="${escapar(enlaceEdicion)}" style="${FUENTE}font-size:14px;font-weight:bold;color:${AZUL};">${escapar(r.completa)}</a>`, 'padding:20px;text-align:center;') +
-    fila(`<img src="${url('/correo/pata.png')}" width="344" alt="${escapar(t.marca)} · 80 Years · To Relive, To Remember" style="display:block;margin:0 auto;width:344px;max-width:100%;height:auto;border:0;">`, 'padding:10px 20px 24px;') +
+    (pataVigente() ? fila(`<img src="${url('/correo/pata.png')}" width="344" alt="${escapar(t.marca)} · 80 Years · To Relive, To Remember" style="display:block;margin:0 auto;width:344px;max-width:100%;height:auto;border:0;">`, 'padding:10px 20px 24px;') : '') +
     fila(redes.map(([clave, usuario, enlace]) =>
       `<a href="${enlace}" style="${FUENTE}display:inline-block;color:#ffffff;font-size:12px;font-weight:bold;text-decoration:none;margin:4px 8px;"><img src="${url(`/correo/${clave}.png`)}" width="20" height="20" alt="${clave}" style="vertical-align:middle;border:0;margin-right:5px;">${usuario}</a>`).join(''),
       'padding:18px 10px;text-align:center;', AZUL);

@@ -65,3 +65,10 @@ test('las claves se guardan con hash', () => {
   assert.ok(claveCorrecta('secreta', hash));
   assert.ok(!claveCorrecta('otra', hash));
 });
+
+test('la pata de los 80 años se oculta sola desde el 1 de julio de 2027', async () => {
+  const { pataVigente } = await import('../src/lib/pata.ts');
+  assert.equal(pataVigente(new Date('2027-06-30T23:59:00-05:00')), true);
+  assert.equal(pataVigente(new Date('2027-07-01T00:00:00-05:00')), false);
+  assert.equal(pataVigente(new Date('2026-12-17T12:00:00-05:00')), true);
+});

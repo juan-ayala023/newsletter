@@ -1,8 +1,9 @@
 import { fechaLarga, rutaSeccion, type Edicion, type Idioma } from '../lib/edicion';
 import { EnlaceOtroIdioma } from './CambioIdioma';
 import { nombresSeccion, textos } from '../lib/textos';
+import { pataVigente } from '../lib/pata';
 
-// Pata oficial de los 80 años (archivo PATA.ai). La usan hasta junio de 2027.
+// Pata oficial de los 80 años (archivo PATA.ai). Se oculta sola después de junio de 2027 (ver lib/pata.ts).
 const pata = '/marca/pata-80.svg';
 
 const redes = [
@@ -16,9 +17,11 @@ export function Pie({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
   const t = textos[idioma];
   return (
     <footer className="pie">
-      <div className="pata">
-        <img src={pata} alt={`${t.marca} · 80 Years · To Relive, To Remember`} width={344} height={119} />
-      </div>
+      {pataVigente() && (
+        <div className="pata">
+          <img src={pata} alt={`${t.marca} · 80 Years · To Relive, To Remember`} width={344} height={119} />
+        </div>
+      )}
       <div className="container arriba">
         <div className="marca">
           <p className="titulo">{t.titulo} <span>{t.tituloAcento}</span></p>
