@@ -72,7 +72,8 @@
         "label": {
           "en": "Video · Students on the field",
           "es": "Video · Estudiantes en la cancha"
-        }
+        },
+        "image": "/demo/video-1.jpg"
       },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/columbus-life"
     },
@@ -95,7 +96,8 @@
         "label": {
           "en": "Video · Robotics interns",
           "es": "Video · Practicantes de Robótica"
-        }
+        },
+        "image": "/demo/video-2.jpg"
       },
       "legacyUrl": "https://sites.google.com/columbus.edu.co/issue82-october22-wgo/tcs-foundation"
     },

@@ -19,7 +19,10 @@ export function Medio({ idioma, medio, titulo, proporcion = '16/9', tono = 'clar
   const marco = (
     <figure className={`medio ${tono}${redondeado ? ' redondeado' : ''}`} style={{ aspectRatio: proporcion }}>
       {medio.image
-        ? <img src={medio.image} alt={etiqueta} loading="lazy" decoding="async" />
+        ? <>
+            <img src={medio.image} alt={etiqueta} loading="lazy" decoding="async" />
+            {medio.vimeoId && <span className="vacio" aria-hidden="true"><span className="play"><svg width="32" height="32" viewBox="0 0 24 24" fill="#101418"><path d="M7 4.5v15l13-7.5z" /></svg></span></span>}
+          </>
         : (
           <div className="vacio" role="img" aria-label={etiqueta}>
             {medio.type === 'video' && (
