@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Edicion } from '../edicion';
+import { clienteBlob, enNube, leerNube, modificarNube, usuariosDePrueba } from './nube.ts';
 
 const enBase = () => Boolean(process.env.DB_SERVIDOR);
 const base = () => import('./almacen-sql.ts');
@@ -24,6 +25,7 @@ export type Voto = { edition: number; section: string; value: number; lang: 'es'
 export const carpetaDatos = () => path.resolve(/*turbopackIgnore: true*/ process.env.DATOS_DIR || 'datos');
 
 async function leer<T>(nombre: string, inicial: () => Promise<T>): Promise<T> {
+  if (enNube()) return leerNube(await clienteBlob(), nombre, inicial);
   try {
     return JSON.parse(await readFile(/*turbopackIgnore: true*/ path.join(carpetaDatos(), nombre), 'utf8'));
   } catch (error) {
@@ -50,6 +52,7 @@ function enFila<T>(tarea: () => Promise<T>): Promise<T> {
 
 function modificar<T>(nombre: string, inicial: () => Promise<T>, cambiar: (datos: T) => T) {
   return enFila(async () => {
+    if (enNube()) return modificarNube(await clienteBlob(), nombre, inicial, cambiar);
     const datos = cambiar(await leer(nombre, inicial));
     await escribir(nombre, datos);
     return datos;
@@ -89,7 +92,7 @@ export async function cambiarEdicion(numero: number, cambiar: (edicion: EdicionG
 
 const ninguno = async () => [];
 
-export const leerUsuarios = async () => (enBase() ? (await base()).leerUsuarios() : leer<Usuario[]>('usuarios.json', ninguno));
+export const leerUsuarios = async () => (enBase() ? (await base()).leerUsuarios() : enNube() ? usuariosDePrueba() : leer<Usuario[]>('usuarios.json', ninguno));
 export const guardarUsuario = async (usuario: Usuario) => {
   if (enBase()) return (await base()).guardarUsuario(usuario);
   await modificar<Usuario[]>('usuarios.json', ninguno, (lista) => [...lista.filter((u) => u.email !== usuario.email), usuario]);
