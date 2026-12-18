@@ -8,9 +8,9 @@ import { Medio } from './Medio';
 function Encabezado({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
   const t = textos[idioma];
   const cifras = [
-    { total: edicion.stories.length + (edicion.event ? 1 : 0), nombre: t.historias },
-    { total: edicion.stories.filter((noticia) => noticia.media.type === 'video').length, nombre: t.videos },
-    { total: edicion.event ? 1 : 0, nombre: t.fechas },
+    { total: edicion.stories.length + (edicion.event ? 1 : 0), uno: t.historia, varios: t.historias },
+    { total: edicion.stories.filter((noticia) => noticia.media.type === 'video').length, uno: t.video, varios: t.videos },
+    { total: edicion.event ? 1 : 0, uno: t.fechas, varios: t.fechas },
   ].filter((cifra) => cifra.total > 0);
 
   return (
@@ -19,7 +19,7 @@ function Encabezado({ idioma, edicion }: { idioma: Idioma; edicion: Edicion }) {
         <p className="numero">{t.edicion} {edicion.number} · <time dateTime={edicion.date}>{fechaLarga(edicion.date, idioma)}</time></p>
         <h1 id="titulo-portada">{t.titulo} <span className="acento">{t.tituloAcento}</span></h1>
         <ul className="cifras">
-          {cifras.map((cifra) => <li key={cifra.nombre} className="cifra">{cifra.total} {cifra.nombre}</li>)}
+          {cifras.map((cifra) => <li key={cifra.varios} className="cifra">{cifra.total} {cifra.total === 1 ? cifra.uno : cifra.varios}</li>)}
           {edicion.tagline[idioma] && <li className="frase">{edicion.tagline[idioma]}</li>}
         </ul>
       </div>

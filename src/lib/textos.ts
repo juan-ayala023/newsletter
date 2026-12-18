@@ -2,7 +2,7 @@
 export const textos = {
   en: {
     marca: 'The Columbus School', titulo: "What's Going On", tituloAcento: 'at TCS',
-    edicion: 'Issue No.', historias: 'stories', videos: 'videos', fechas: 'date to save',
+    edicion: 'Issue No.', historia: 'story', historias: 'stories', video: 'video', videos: 'videos', fechas: 'date to save',
     enBreve: 'The Brief', paraVer: 'Watch', enElColegio: 'Around the School', comunidad: 'Our Community',
     leerHistoria: 'Read the story', leerEditorial: 'Read the editorial',
     opinionTitulo: 'How was each section?', opinionSeccion: 'How was this story?', opinionTexto: 'One tap helps us make the next one better.',
@@ -18,7 +18,7 @@ export const textos = {
   },
   es: {
     marca: 'The Columbus School', titulo: "What's Going On", tituloAcento: 'at TCS',
-    edicion: 'Edición No.', historias: 'historias', videos: 'videos', fechas: 'fecha para reservar',
+    edicion: 'Edición No.', historia: 'historia', historias: 'historias', video: 'video', videos: 'videos', fechas: 'fecha para reservar',
     enBreve: 'En breve', paraVer: 'Para ver', enElColegio: 'En el colegio', comunidad: 'Nuestra comunidad',
     leerHistoria: 'Leer la historia', leerEditorial: 'Leer el editorial',
     opinionTitulo: '¿Qué te pareció cada sección?', opinionSeccion: '¿Qué te pareció esta historia?', opinionTexto: 'Un clic nos ayuda a mejorar la próxima.',
