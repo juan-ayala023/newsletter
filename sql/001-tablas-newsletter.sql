@@ -103,6 +103,7 @@ CREATE TABLE dbo.newsletter_breve (
     id          INT IDENTITY(1,1) PRIMARY KEY,
     edicion_id  INT           NOT NULL REFERENCES dbo.newsletter_edicion(id),
     noticia_id  INT           NULL REFERENCES dbo.newsletter_noticia(id),
+    destino     VARCHAR(200)  NULL,          -- ancla de la portada a la que lleva (historia o evento)
     orden       INT           NOT NULL,
     texto_en    NVARCHAR(500) NULL,
     texto_es    NVARCHAR(500) NULL,

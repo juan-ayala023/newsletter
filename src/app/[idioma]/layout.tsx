@@ -33,13 +33,14 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
 export default async function Plantilla({ children, params }: Parametros & { children: React.ReactNode }) {
   const idioma = (await params).idioma as Idioma;
   if (!(idioma in textos)) notFound();
+  const ultima = await ultimaEdicion(); // con la base vacía aún no hay ninguna
   return (
     <html lang={idioma}>
       <body>
         <a className="skip-link" href="#contenido">{textos[idioma].saltar}</a>
         <Cabecera idioma={idioma} />
         <main id="contenido" tabIndex={-1}>{children}</main>
-        <Pie idioma={idioma} edicion={await ultimaEdicion()} />
+        {ultima && <Pie idioma={idioma} edicion={ultima} />}
       </body>
     </html>
   );

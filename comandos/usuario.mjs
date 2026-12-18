@@ -11,3 +11,4 @@ if (!/^\S+@\S+\.\S+$/.test(correo ?? '') || !nombre || !['editor', 'aprobador'].
 const clave = claveAleatoria();
 await guardarUsuario({ email: correo.toLowerCase(), name: nombre, role: rol, hash: hashClave(clave), active: true });
 console.log(`Usuario guardado: ${correo} (${rol})\nClave (no se vuelve a mostrar): ${clave}`);
+if (process.env.DB_SERVIDOR) await (await import('../src/lib/panel/almacen-sql.ts')).cerrar();

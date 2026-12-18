@@ -16,3 +16,4 @@ if (!(await leerEdiciones()).some((e) => e.number === borrador.numero))
 let nuevas = 0;
 await cambiarEdicion(borrador.numero, (edicion) => { nuevas = importarBorrador(edicion, borrador); });
 console.log(`Edición ${borrador.numero}: ${nuevas} historias nuevas, en borrador.`);
+if (process.env.DB_SERVIDOR) await (await import('../src/lib/panel/almacen-sql.ts')).cerrar();

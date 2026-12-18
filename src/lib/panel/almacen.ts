@@ -1,10 +1,13 @@
-// Guardado provisional en archivos JSON dentro de datos/ (nunca va a git), mientras
-// TI crea las tablas. Al pasar a SQL Server solo se reemplaza este archivo.
+// Guardado del panel. Con DB_SERVIDOR definido va a SQL Server (almacen-sql.ts);
+// sin él, a archivos JSON dentro de datos/ (nunca va a git), para trabajar sin base.
 // Sin importaciones de Next para poder usarlo también desde los comandos de Node.
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Edicion } from '../edicion';
+
+const enBase = () => Boolean(process.env.DB_SERVIDOR);
+const base = () => import('./almacen-sql.ts');
 
 export type Estado = 'borrador' | 'en_revision' | 'aprobada';
 export type EdicionGuardada = Edicion & {
@@ -61,9 +64,12 @@ async function semillas(): Promise<EdicionGuardada[]> {
   }));
 }
 
-export const leerEdiciones = () => leer('ediciones.json', semillas);
+export const leerEdiciones = async () => (enBase() ? (await base()).leerEdiciones() : leer('ediciones.json', semillas));
+/** Las ediciones de ejemplo, para cargarlas en la base de pruebas. */
+export const edicionesDeEjemplo = semillas;
 
 export async function guardarEdicionNueva(nueva: EdicionGuardada) {
+  if (enBase()) return (await base()).guardarEdicionNueva(nueva);
   await modificar('ediciones.json', semillas, (lista) => {
     if (lista.some((e) => e.number === nueva.number)) throw new Error(`La edición ${nueva.number} ya existe.`);
     return [...lista, nueva];
@@ -72,6 +78,7 @@ export async function guardarEdicionNueva(nueva: EdicionGuardada) {
 
 /** Aplica `cambiar` sobre la versión más reciente de la edición. */
 export async function cambiarEdicion(numero: number, cambiar: (edicion: EdicionGuardada) => void) {
+  if (enBase()) return (await base()).cambiarEdicion(numero, cambiar);
   await modificar('ediciones.json', semillas, (lista) => {
     const edicion = lista.find((e) => e.number === numero);
     if (!edicion) throw new Error(`La edición ${numero} no existe.`);
@@ -82,14 +89,20 @@ export async function cambiarEdicion(numero: number, cambiar: (edicion: EdicionG
 
 const ninguno = async () => [];
 
-export const leerUsuarios = () => leer<Usuario[]>('usuarios.json', ninguno);
-export const guardarUsuario = (usuario: Usuario) =>
-  modificar<Usuario[]>('usuarios.json', ninguno, (lista) => [...lista.filter((u) => u.email !== usuario.email), usuario]);
+export const leerUsuarios = async () => (enBase() ? (await base()).leerUsuarios() : leer<Usuario[]>('usuarios.json', ninguno));
+export const guardarUsuario = async (usuario: Usuario) => {
+  if (enBase()) return (await base()).guardarUsuario(usuario);
+  await modificar<Usuario[]>('usuarios.json', ninguno, (lista) => [...lista.filter((u) => u.email !== usuario.email), usuario]);
+};
 
-export const leerSesiones = () => leer<Sesion[]>('sesiones.json', ninguno);
-export const cambiarSesiones = (cambiar: (lista: Sesion[]) => Sesion[]) =>
-  modificar<Sesion[]>('sesiones.json', ninguno, (lista) => cambiar(lista.filter((s) => Date.parse(s.expires) > Date.now())));
+export const leerSesiones = async () => (enBase() ? (await base()).leerSesiones() : leer<Sesion[]>('sesiones.json', ninguno));
+export const cambiarSesiones = async (cambiar: (lista: Sesion[]) => Sesion[]) => {
+  if (enBase()) return (await base()).cambiarSesiones(cambiar);
+  await modificar<Sesion[]>('sesiones.json', ninguno, (lista) => cambiar(lista.filter((s) => Date.parse(s.expires) > Date.now())));
+};
 
 const MAXIMO_VOTOS = 20000; // tope para que el archivo no crezca sin fin
-export const agregarVoto = (voto: Voto) =>
-  modificar<Voto[]>('votos.json', ninguno, (lista) => [...lista, voto].slice(-MAXIMO_VOTOS));
+export const agregarVoto = async (voto: Voto) => {
+  if (enBase()) return (await base()).agregarVoto(voto);
+  await modificar<Voto[]>('votos.json', ninguno, (lista) => [...lista, voto].slice(-MAXIMO_VOTOS));
+};
