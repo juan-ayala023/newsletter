@@ -9,3 +9,6 @@ next-env.d.ts
 
 # base de datos y fotos: nunca van a git
 /datos/
+
+# Plan de despliegue: tiene datos de la red del colegio y el repositorio es público
+docs/guia-despliegue.*
