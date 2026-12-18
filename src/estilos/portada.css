@@ -2,7 +2,7 @@
 .cabecera {
   position: sticky; top: 0; z-index: 50; background: var(--navy-900); color: var(--white);
   & .interior { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; font-size: 13px; border-bottom: 1px solid #3b5a85; }
-  & .marca { display: block; padding: 8px 0; }
+  & .marca { display: block; padding: 15px 0; }
   & .derecha { display: flex; align-items: center; gap: 18px; }
   & .derecha a, & .derecha span { padding: 16px 0; border-bottom: 2px solid transparent; }
   & .archivo, & a.idioma { color: var(--mist); }
