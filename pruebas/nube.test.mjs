@@ -9,7 +9,13 @@ function almacenFalso() {
     datos,
     async get(ruta) {
       const x = datos.get(ruta);
-      return x ? { statusCode: 200, stream: new Response(x.cuerpo).body, blob: { etag: String(x.version) } } : null;
+      // Como el Blob real con archivos grandes: la versión de la descarga no sirve para guardar.
+      return x ? { statusCode: 200, stream: new Response(x.cuerpo).body, blob: { etag: `W/${x.version}` } } : null;
+    },
+    async head(ruta) {
+      const x = datos.get(ruta);
+      if (!x) throw new Error('The requested blob does not exist');
+      return { etag: String(x.version) };
     },
     async put(ruta, cuerpo, o) {
       const x = datos.get(ruta);
