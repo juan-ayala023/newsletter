@@ -6,7 +6,8 @@ const MAXIMO_POR_HORA = 60; // por dirección; en el colegio muchos comparten la
 const recientes = new Map<string, { veces: number; desde: number }>();
 
 export async function POST(solicitud: Request) {
-  const direccion = solicitud.headers.get('x-real-ip') ?? 'local';
+  // Detrás del borde y de nginx, x-real-ip es la de ellos; la del visitante viene en x-forwarded-for.
+  const direccion = solicitud.headers.get('cf-connecting-ip') ?? solicitud.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? solicitud.headers.get('x-real-ip') ?? 'local';
   const ahora = Date.now();
   if (recientes.size > 5000) recientes.clear();
   const previo = recientes.get(direccion);
