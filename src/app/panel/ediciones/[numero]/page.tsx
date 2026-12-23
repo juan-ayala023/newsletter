@@ -5,7 +5,7 @@ import { cualquierEdicion } from '../../../../lib/edicion';
 import { avisos, horaBogota, pendientes, publicada, situacion } from '../../../../lib/panel/reglas';
 import { exigirUsuario } from '../../../../lib/panel/sesion';
 import { nombresSeccion } from '../../../../lib/textos';
-import { cambiarEstado, crearHistoria, guardarEvento, guardarPortada, moverHistoria, quitarHistoria } from '../../acciones';
+import { cambiarEstado, crearHistoria, guardarEvento, guardarPortada, importarWord, moverHistoria, quitarHistoria } from '../../acciones';
 
 type Props = { params: Promise<{ numero: string }>; searchParams: Promise<{ ok?: string; error?: string }> };
 
@@ -107,6 +107,20 @@ export default async function EditarEdicion({ params, searchParams }: Props) {
           </div>
         </form>
       </section>
+
+      {edicion.status !== 'aprobada' && (
+        <section className="caja">
+          <details>
+            <summary><h2>Importar desde Word</h2></summary>
+            <p>Sube el documento con la plantilla aprobada. Solo se importan las noticias con estado «Aprobado» y las que ya están no se tocan. Las fotos y los videos se agregan después, en cada historia.</p>
+            <form action={importarWord} className="en-linea">
+              {numero}
+              <label>Documento (.docx)<input type="file" name="documento" accept=".docx" required /></label>
+              <button>Importar</button>
+            </form>
+          </details>
+        </section>
+      )}
 
       <section className="caja">
         <h2>Portada y «En breve»</h2>

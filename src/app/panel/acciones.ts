@@ -4,10 +4,11 @@ import { redirect } from 'next/navigation';
 import type { Bilingue, Noticia } from '../../lib/edicion';
 import { cambiarEdicion, guardarEdicionNueva, leerEdiciones, type EdicionGuardada, type Usuario } from '../../lib/panel/almacen';
 import { guardarFoto } from '../../lib/panel/fotos';
-import { alEditar, desdeBogota, edicionVacia, pendientes, reordenar, slugLibre } from '../../lib/panel/reglas';
+import { alEditar, desdeBogota, edicionVacia, importarBorrador, pendientes, reordenar, slugLibre } from '../../lib/panel/reglas';
 import { exigirUsuario, ingresar, salir } from '../../lib/panel/sesion';
 import { nombresSeccion } from '../../lib/textos';
-import { crearSlug } from '../../lib/watson/plantilla';
+import { tablasDeDocx } from '../../lib/watson/docx';
+import { crearSlug, leerPlantilla } from '../../lib/watson/plantilla';
 
 const BLOQUES = ['lead', 'watch', 'around', 'community'];
 
@@ -141,6 +142,31 @@ export async function guardarHistoria(f: FormData) {
       e.stories[posicion] = noticia;
     });
   });
+}
+
+// Lee la plantilla de Word aprobada y deja las historias en la edición, sin fotos y sin publicar.
+export async function importarWord(f: FormData) {
+  const numero = numeroDe(f);
+  await exigirUsuario();
+  let mensaje: string;
+  try {
+    const archivo = f.get('documento');
+    if (!(archivo instanceof File) || archivo.size === 0) throw new Error('Elige un documento de Word (.docx).');
+    if (archivo.size > 5 * 1024 * 1024) throw new Error('El documento pesa más de 5 MB.');
+    const borrador = leerPlantilla(tablasDeDocx(Buffer.from(await archivo.arrayBuffer())));
+    if (borrador.numero !== null && borrador.numero !== numero)
+      throw new Error(`El documento es de la edición ${borrador.numero}, no de la ${numero}.`);
+    let nuevas = 0;
+    await cambiarEdicion(numero, (edicion) => {
+      if (edicion.status === 'aprobada') throw new Error('Devuelve la edición a borrador antes de importar.');
+      nuevas = importarBorrador(edicion, borrador);
+    });
+    const avisos = borrador.avisos.length ? ` Avisos: ${borrador.avisos.join(' ')}`.slice(0, 700) : '';
+    mensaje = `ok=${encodeURIComponent(`Se importaron ${nuevas} historias nuevas, en borrador. Las fotos y videos se agregan a mano.${avisos}`)}`;
+  } catch (error) {
+    mensaje = `error=${encodeURIComponent((error as Error).message)}`;
+  }
+  redirect(`${rutaDe(numero)}?${mensaje}`);
 }
 
 export async function moverHistoria(f: FormData) {
